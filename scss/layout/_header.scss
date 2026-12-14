@@ -90,6 +90,38 @@
   }
 }
 
+// Fondo degradado bajo el menú móvil
+.nav-backdrop {
+  display: none;
+
+  .js & {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: linear-gradient(180deg, rgba($color-primary, 0.45) 0%, rgba($color-primary, 0) 100%);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity $transition, visibility 0s linear 0.3s;
+
+    &.is-visible {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity $transition, visibility 0s;
+    }
+
+    @include respond-to('tablet') {
+      display: none;
+    }
+  }
+
+  .is-resizing & {
+    transition: none !important;
+  }
+}
+
 // Menú
 .nav {
   // Móvil: panel desplegable

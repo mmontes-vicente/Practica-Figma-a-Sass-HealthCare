@@ -4,12 +4,14 @@
   // Menú móvil
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('primary-nav');
+  var backdrop = document.querySelector('.nav-backdrop');
 
   if (toggle && nav) {
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
       nav.classList.toggle('is-open', open);
+      if (backdrop) backdrop.classList.toggle('is-visible', open);
     };
 
     toggle.addEventListener('click', function () {
@@ -20,6 +22,13 @@
     nav.addEventListener('click', function (e) {
       if (e.target.closest('a')) setOpen(false);
     });
+
+    // Cerrar al pulsar fuera del menú
+    if (backdrop) {
+      backdrop.addEventListener('click', function () {
+        setOpen(false);
+      });
+    }
 
     // Escape cierra y devuelve el foco al botón
     document.addEventListener('keydown', function (e) {
