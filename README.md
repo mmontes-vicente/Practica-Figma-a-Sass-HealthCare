@@ -23,9 +23,7 @@ scss/
   base/            _reset.scss, _animations.scss
   components/      _buttons.scss, _cards.scss, _forms.scss
   layout/          _header.scss, _hero.scss, _sections.scss, _footer.scss
-  memoria/         memoria.scss (estilos de la memoria)
-memoria/           memoria.css y capturas
-Memoria_De_Figma_a_Sass_HealthCare.pdf / .html / .md
+Memoria_De_Figma_a_Sass_HealthCare.pdf   memoria (exportada desde Figma)
 ```
 
 ## Compilar Sass
@@ -38,10 +36,4 @@ Para ir compilando mientras se trabaja:
 
 ```bash
 npx sass --watch scss/main.scss:css/main.css
-```
-
-Los estilos de la memoria se compilan aparte:
-
-```bash
-npx sass scss/memoria/memoria.scss memoria/memoria.css --no-source-map
 ```
