@@ -99,9 +99,14 @@
     position: fixed;
     inset: 0;
     z-index: 40;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 100%);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
+    background: linear-gradient(
+      180deg,
+      rgba($color-bg, 0.78) 0%,
+      rgba($color-bg, 0.5) 45%,
+      rgba($color-bg, 0.1) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     opacity: 0;
     visibility: hidden;
     transition: opacity $transition, visibility 0s linear 0.3s;
