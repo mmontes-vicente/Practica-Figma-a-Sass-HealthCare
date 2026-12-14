@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HealthCare+ · Centro médico privado. Diagnóstico de precisión, resultados en menos de 24 horas y un cuadro médico propio. Pide tu cita online.">
+  <meta name="theme-color" content="#F5F5F7">
+  <title>HealthCare+ · Diagnóstico médico de precisión, sin esperas</title>
+  <!-- Si hay JavaScript cambio no-js por js -->
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido principal</a>
+
+  <!-- Cabecera -->
+  <header class="header" role="banner">
+    <div class="container">
+      <div class="header__bar">
+        <a class="logo" href="#main" aria-label="HealthCare+ · Inicio">
+          <img src="assets/img/logo.svg" alt="" width="32" height="32">
+          <span>HealthCare+</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Abrir menú">
+          <span class="nav-toggle__bars" aria-hidden="true"></span>
+        </button>
+
+        <nav class="nav" id="primary-nav" aria-label="Navegación principal">
+          <ul class="nav__list">
+            <li class="nav__item"><a class="nav__link" href="#especialidades">Especialidades</a></li>
+            <li class="nav__item"><a class="nav__link" href="#centro">El Centro</a></li>
+            <li class="nav__item"><a class="nav__link" href="#contacto">Contacto</a></li>
+          </ul>
+          <a class="btn btn--primary btn--sm nav__cta" href="#cita">Pedir cita</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content" data-reveal-group>
+          <p class="hero__pill">
+            <span class="hero__pill-tag">−20%</span>
+            Campaña Salud Preventiva · 20% dto. en chequeo integral
+          </p>
+          <h1 class="hero__title" id="hero-title">Diagnóstico médico de precisión, sin esperas</h1>
+          <p class="hero__subtitle">Pruebas, especialistas y resultados en un mismo lugar. Te atendemos en menos de 24 horas y te explicamos cada dato con calma.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#cita">Pedir cita <span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn--secondary" href="#especialidades">Ver chequeo integral</a>
+          </div>
+          <p class="hero__trust">Sin listas de espera · Con o sin seguro privado</p>
+        </div>
+
+        <figure class="hero__media" data-reveal>
+          <img src="assets/img/hero-diagnostico.jpg" alt="Dos médicos revisan imágenes diagnósticas en varios monitores de la consulta" width="1600" height="1067" fetchpriority="high">
+          <figcaption class="hero__live"><span class="hero__dot" aria-hidden="true"></span> Consultas disponibles hoy</figcaption>
+          <div class="hero__metric" data-reveal-group role="group" aria-label="Indicadores del centro">
+            <p class="hero__metric-item"><strong>99,2%</strong><span>satisfacción</span></p>
+            <p class="hero__metric-item"><strong>&lt;&nbsp;24h</strong><span>resultados</span></p>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Especialidades -->
+    <section class="section section--alt" id="especialidades" aria-labelledby="especialidades-title">
+      <div class="container">
+        <header class="section__header" data-reveal>
+          <div class="section__heading">
+            <p class="eyebrow">Especialidades</p>
+            <h2 id="especialidades-title">Nuestras Especialidades Médicas</h2>
+          </div>
+          <p class="section__lead">Seis unidades coordinadas sobre un único historial clínico. Cada especialista ve lo mismo que tú, en tiempo real.</p>
+        </header>
+
+        <div class="bento" data-reveal-group>
+          <article class="card card--feature bento__item--wide" aria-labelledby="card-1">
+            <div class="card__content">
+              <div class="card__top">
+                <span class="card__number" aria-hidden="true">01</span>
+                <span class="card__icon" aria-hidden="true">↗</span>
+              </div>
+              <div class="card__body">
+                <h3 class="card__title" id="card-1">Medicina General</h3>
+                <p class="card__text">Tu médico de referencia: prevención, seguimiento y derivación directa al especialista que necesitas.</p>
+                <a class="card__link" href="#cita" aria-label="Reservar cita en Medicina General">Reservar <span class="card__arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <div class="card__media">
+              <img src="assets/img/consulta-cercana.jpg" alt="Enfermero tomando la tensión a una paciente sonriente" width="1000" height="1505" loading="lazy">
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="card-2">
+            <div class="card__top">
+              <span class="card__number" aria-hidden="true">02</span>
+              <span class="card__icon" aria-hidden="true">↗</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title" id="card-2">Cardiología</h3>
+              <p class="card__text">Electrocardiograma, ecocardiograma y prueba de esfuerzo en la misma visita.</p>
+              <a class="card__link" href="#cita" aria-label="Reservar cita en Cardiología">Reservar <span class="card__arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="card-3">
+            <div class="card__top">
+              <span class="card__number" aria-hidden="true">03</span>
+              <span class="card__icon" aria-hidden="true">↗</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title" id="card-3">Pediatría</h3>
+              <p class="card__text">Consultas sin prisas y calendario vacunal al día, de 0 a 14 años.</p>
+              <a class="card__link" href="#cita" aria-label="Reservar cita en Pediatría">Reservar <span class="card__arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="card-4">
+            <div class="card__top">
+              <span class="card__number" aria-hidden="true">04</span>
+              <span class="card__icon" aria-hidden="true">↗</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title" id="card-4">Dermatología</h3>
+              <p class="card__text">Revisión de lunares con dermatoscopia digital y seguimiento comparativo.</p>
+              <a class="card__link" href="#cita" aria-label="Reservar cita en Dermatología">Reservar <span class="card__arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="card-5">
+            <div class="card__top">
+              <span class="card__number" aria-hidden="true">05</span>
+              <span class="card__icon" aria-hidden="true">↗</span>
+            </div>
+            <div class="card__body">
+              <h3 class="card__title" id="card-5">Traumatología</h3>
+              <p class="card__text">Lesiones deportivas y dolor articular, con ecografía en consulta.</p>
+              <a class="card__link" href="#cita" aria-label="Reservar cita en Traumatología">Reservar <span class="card__arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+
+          <article class="card card--stat bento__item--wide" aria-labelledby="card-6">
+            <div class="card__content">
+              <div class="card__top">
+                <span class="card__number" aria-hidden="true">06</span>
+                <span class="card__icon" aria-hidden="true">↗</span>
+              </div>
+              <div class="card__body">
+                <h3 class="card__title" id="card-6">Análisis Clínicos</h3>
+                <p class="card__text">Laboratorio propio: más de 300 parámetros y resultados en tu área de paciente.</p>
+                <a class="card__link" href="#cita" aria-label="Reservar cita en Análisis Clínicos">Reservar <span class="card__arrow" aria-hidden="true">→</span></a>
+              </div>
+            </div>
+            <p class="card__metric"><strong>&lt;&nbsp;24h</strong><span>Tiempo medio de entrega de resultados</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- El centro -->
+    <section class="section info" id="centro" aria-labelledby="centro-title">
+      <div class="container info__inner">
+        <figure class="info__media" data-reveal>
+          <img src="assets/img/clinica-arquitectura.jpg" alt="Recepción luminosa y minimalista de la clínica, con mostrador curvo blanco" width="1400" height="953" loading="lazy">
+          <figcaption class="info__badge">Calle Salud, 12 · Madrid</figcaption>
+        </figure>
+        <div class="info__content">
+          <p class="eyebrow">El Centro</p>
+          <h2 id="centro-title">Tecnología avanzada y trato humano</h2>
+          <p class="section__lead">1.800 m² diseñados para que el diagnóstico sea rápido, preciso y tranquilo.</p>
+          <ul class="pillars" data-reveal-group>
+            <li class="pillars__item">
+              <p class="pillars__value" aria-hidden="true">15<small>min</small></p>
+              <div>
+                <h3 class="pillars__title">Diagnóstico sin esperas</h3>
+                <p class="pillars__text">Espera media en sala de 15 minutos y pruebas el mismo día.</p>
+              </div>
+            </li>
+            <li class="pillars__item">
+              <p class="pillars__value" aria-hidden="true">1<small>app</small></p>
+              <div>
+                <h3 class="pillars__title">Historial digital unificado</h3>
+                <p class="pillars__text">Informes, imágenes y recetas en un solo lugar, siempre contigo.</p>
+              </div>
+            </li>
+            <li class="pillars__item">
+              <p class="pillars__value" aria-hidden="true">40<small>+</small></p>
+              <div>
+                <h3 class="pillars__title">Cuadro médico propio</h3>
+                <p class="pillars__text">Más de 40 especialistas en plantilla que trabajan como un equipo.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulario de cita -->
+    <section class="section section--alt booking" id="cita" aria-labelledby="cita-title">
+      <div class="container booking__inner">
+        <div class="booking__intro" data-reveal>
+          <p class="eyebrow">Cita previa</p>
+          <h2 id="cita-title">Reserva en menos de un minuto</h2>
+          <p class="section__lead">Déjanos tus datos y te llamamos para confirmar día y hora.</p>
+          <ul class="booking__list" data-reveal-group>
+            <li>Respuesta en menos de 2 horas laborables</li>
+            <li>Cancelación gratuita hasta 24 h antes</li>
+            <li>Tus datos, protegidos según el RGPD</li>
+          </ul>
+        </div>
+
+        <form class="form" data-reveal action="#" method="post" aria-labelledby="cita-title" aria-describedby="form-hint">
+          <p class="form__hint" id="form-hint">Los campos marcados con <span class="form__required" aria-hidden="true">*</span> son obligatorios.</p>
+
+          <div class="form__field">
+            <label class="form__label" for="nombre">Nombre completo <span class="form__required" aria-hidden="true">*</span></label>
+            <input class="form__input" type="text" id="nombre" name="nombre" placeholder="Ej. Laura Martín" autocomplete="name" required aria-required="true">
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="telefono">Teléfono <span class="form__required" aria-hidden="true">*</span></label>
+            <input class="form__input" type="tel" id="telefono" name="telefono" placeholder="600 000 000" autocomplete="tel" inputmode="tel" required aria-required="true">
+          </div>
+
+          <div class="form__field">
+            <label class="form__label" for="especialidad">Especialidad <span class="form__required" aria-hidden="true">*</span></label>
+            <select class="form__input" id="especialidad" name="especialidad" required aria-required="true">
+              <option value="" disabled selected>Selecciona una especialidad</option>
+              <option>Chequeo integral (−20%)</option>
+              <option>Medicina General</option>
+              <option>Cardiología</option>
+              <option>Pediatría</option>
+              <option>Dermatología</option>
+              <option>Traumatología</option>
+              <option>Análisis Clínicos</option>
+            </select>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit">Confirmar solicitud <span class="btn__arrow" aria-hidden="true">→</span></button>
+          <p class="form__note">Te llamaremos desde el 910 000 000.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer" id="contacto" role="contentinfo">
+    <div class="container">
+      <div class="footer__cta">
+        <h2>Tu próxima revisión, sin esperas.</h2>
+        <a class="btn btn--secondary" href="#cita">Pedir cita <span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo" href="#main" aria-label="HealthCare+ · Volver arriba">
+            <img src="assets/img/logo.svg" alt="" width="32" height="32">
+            <span>HealthCare+</span>
+          </a>
+          <p class="footer__text">Centro médico privado en Madrid. Diagnóstico de precisión y trato humano desde 2009.</p>
+        </div>
+
+        <div>
+          <h2 class="footer__title">Contacto</h2>
+          <address>
+            Calle Salud, 12<br>
+            28001 Madrid<br>
+            <a class="footer__link" href="tel:+34910000000">910 000 000</a>
+            <a class="footer__link" href="mailto:hola@healthcareplus.es">hola@healthcareplus.es</a>
+          </address>
+        </div>
+
+        <div>
+          <h2 class="footer__title">Horario</h2>
+          <p class="footer__text">Lunes a viernes<br>8:00 – 21:00<br>Sábados<br>9:00 – 14:00</p>
+        </div>
+
+        <div>
+          <h2 class="footer__title">Explora</h2>
+          <ul class="footer__links">
+            <li><a class="footer__link" href="#especialidades">Especialidades</a></li>
+            <li><a class="footer__link" href="#centro">El Centro</a></li>
+            <li><a class="footer__link" href="#cita">Pedir cita</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 HealthCare+ · Práctica DAW "De Figma a Sass"</p>
+        <p>Fotografías: <a class="footer__credit" href="https://unsplash.com" rel="noopener">Unsplash</a></p>
+      </div>
+      <p class="footer__wordmark" aria-hidden="true">HealthCare+</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

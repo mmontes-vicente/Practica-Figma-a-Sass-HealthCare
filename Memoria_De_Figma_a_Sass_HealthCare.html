@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memoria técnica · De Figma a Sass — HealthCare+ (Centro Médico)</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="memoria/memoria.css">
+</head>
+<body>
+<main>
+
+<section class="cover" aria-label="Portada">
+  <div class="cover__top">
+    <div class="cover__brand"><img src="assets/img/logo.svg" alt=""> HealthCare+</div>
+    <span>Memoria de la práctica</span>
+  </div>
+  <span class="cover__pill"><b>Fase IV</b> Rediseño del Hero promocional</span>
+  <h1>De Figma a Sass — HealthCare+ <span>(Centro Médico)</span></h1>
+  <p class="cover__lead">Diseño en Figma de la landing de un centro médico y su maquetación con HTML5 y Sass (módulos con <code>@use</code>).</p>
+  <div class="cover__shot"><img src="memoria/capturas/web-1440-hero.jpg" alt="Hero de la web en el navegador a 1440px"></div>
+  <dl class="cover__meta">
+    <div><dt>Módulo</dt><dd>Diseño de Interfaces Web (2º-DAW)</dd></div>
+    <div><dt>Profesora</dt><dd>Olga M. Moreno Martín</dd></div>
+    <div><dt>Letra DNI · Temática</dt><dd>R · HealthCare · centro médico</dd></div>
+    <div><dt>Alumno/a</dt><dd>Miguel Montes Vicente</dd></div>
+    <div class="cover__span2"><dt>Archivo de Figma</dt><dd><a href="https://www.figma.com/design/FRCb8c1HCi0UN8sPNcHg4L/Practica-Figma-a-Sass---HealthCare?node-id=0-1">figma.com/design/FRCb8c1HCi0UN8sPNcHg4L/Practica-Figma-a-Sass---HealthCare</a></dd></div>
+    <div class="cover__span2"><dt>Repositorio GitHub (git remote -v)</dt><dd><a href="https://github.com/mmontes-vicente/Practica-Figma-a-Sass-HealthCare">github.com/mmontes-vicente/Practica-Figma-a-Sass-HealthCare</a></dd></div>
+    <div><dt>Fecha</dt><dd>Diciembre de 2026</dd></div>
+  </dl>
+</section>
+
+<section class="sec page-break" aria-labelledby="s0">
+  <div class="sec__head"><span class="sec__eyebrow">Contenido</span></div>
+  <h2 id="s0">Índice</h2>
+  <ol class="toc">
+    <li><b>01</b>Dirección de arte</li>
+    <li><b>02</b>Design System y componentes</li>
+    <li><b>03</b>Accesibilidad WCAG 2.1 AA</li>
+    <li><b>04</b>Menú hamburguesa móvil</li>
+    <li><b>05</b>Pantallas 1440 / 390</li>
+    <li><b>06</b>Arquitectura HTML y Sass</li>
+    <li><b>07</b>Tabla comparativa Figma ↔ Sass</li>
+    <li><b>08</b>Tres correcciones visuales</li>
+    <li><b>09</b>Fase IV: antes y después</li>
+    <li><b>10</b>Compilación y reflexión</li>
+  </ol>
+
+  <div class="sec__head sec__head--spaced"><span class="sec__num">01</span><span class="sec__eyebrow">Dirección de arte</span></div>
+  <h2>Idea y estilo visual</h2>
+  <p class="lead">HealthCare+ es un centro médico privado inventado (me tocó la letra <b>R: HealthCare · centro médico</b>). Como referencia miré webs de salud premiadas en Awwwards, sobre todo MyHealthPrac, y me quedé con lo que tienen en común: textos cortos, mucho espacio en blanco, buen contraste y contenido en bloques.</p>
+  <div class="bento">
+    <div class="tile tile--dark"><strong>Bento</strong><span class="muted">Las especialidades van en un grid de 4 columnas con dos tarjetas anchas, una con foto y otra con una cifra.</span></div>
+    <div class="tile"><strong>−3%</strong><span class="muted">Letter-spacing negativo en H1 y H2 (Plus Jakarta Sans 800) para que los títulos queden más compactos.</span></div>
+    <div class="tile"><strong>18.62:1</strong><span class="muted">Contraste del negro #111315 sobre blanco. Es el color principal del texto y del botón.</span></div>
+    <div class="tile"><strong>#0066FF</strong><span class="muted">Solo hay un color de acento, el azul. Lo uso en el botón secundario, los números de las tarjetas y el foco.</span></div>
+    <div class="tile"><strong>Foto real</strong><span class="muted">Cuatro fotos de Unsplash guardadas en local, con <code>object-fit: cover</code> y radio de 16px.</span></div>
+    <div class="tile tile--dark"><strong>99,2%</strong><span class="muted">En vez de iconos, uso cifras: la tarjeta del hero y los tres pilares de "El Centro".</span></div>
+  </div>
+  <p>El header es una barra flotante con fondo desenfocado. El hero tiene dos columnas desiguales (1.1fr / 0.9fr), las secciones alternan fondo gris y blanco y el footer es oscuro, con el nombre de la marca muy grande de fondo.</p>
+</section>
+
+<section class="sec page-break" aria-labelledby="s2">
+  <div class="sec__head"><span class="sec__num">02</span><span class="sec__eyebrow">Página "Design System" · 1440 × 1200</span></div>
+  <h2 id="s2">Design System en Figma</h2>
+  <p>Los tokens están guardados como <b>variables de Figma</b> (colección <em>HealthCare+ Tokens</em>), <b>estilos de texto</b> (H1, H2, H3, Metric, Body, Small, Button, Eyebrow, Mobile/H1 y Mobile/H2) y <b>estilos de efecto</b> (Shadow/Card y Shadow/Raised). Cada uno tiene su variable con el mismo valor en <code>_variables.scss</code>.</p>
+  <figure class="fit fit--ds"><img src="memoria/capturas/figma-design-system.png" alt="Frame Design System en Figma"><figcaption><b>Figura 1.</b> Página "Design System" en Figma: colores, tipografía, espaciados (8/16/24/32/64), radios (8/16), sombras y componentes con Auto Layout.</figcaption></figure>
+  <table>
+    <thead><tr><th>Componente</th><th>Auto Layout</th><th>Propiedades</th></tr></thead>
+    <tbody>
+      <tr><td><b>Button</b> (set)</td><td>Padding 16/24 · gap 10 · radio 8 · alto mín. 48</td><td>Type: Primary · Secondary · Label · Flecha (booleano)</td></tr>
+      <tr><td><b>Bento Card</b> (set)</td><td>Padding 24 · radio 16 · borde 1px al 8 % · alto 290 en escritorio</td><td>Tipo: Estándar · Foto · Métrica × Orientación: Vertical · Horizontal · Número · Título · Descripción · Valor métrica · Texto métrica</td></tr>
+      <tr><td><b>Metric Card</b></td><td>Horizontal · padding 24 · Shadow/Raised</td><td>Valor 1 · Valor 2</td></tr>
+      <tr><td><b>Promo Pill</b></td><td>Horizontal · radio 999 · etiqueta azul "−20%"</td><td>Texto</td></tr>
+      <tr><td><b>Form Field</b></td><td>Vertical gap 8 · input 48px · borde #7C828D · chevron vectorial de 18px</td><td>Label · Placeholder · Desplegable</td></tr>
+      <tr><td><b>Nav Toggle</b> (set)</td><td>44 × 44 · radio 8 · fondo #111315</td><td>Estado: Cerrado · Abierto</td></tr>
+      <tr><td><b>Logo</b></td><td>Horizontal gap 10</td><td>Isotipo SVG + "HealthCare+"</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="sec page-break" aria-labelledby="s2b">
+  <div class="sec__head"><span class="sec__num">02</span><span class="sec__eyebrow">Componentes reutilizables</span></div>
+  <h2 id="s2b">Bento Card y Form Field</h2>
+  <p>Las seis tarjetas de especialidades salen del mismo <b>component set "Bento Card"</b>, hecho con Auto Layout. Tiene dos propiedades de variante: <b>Tipo</b> (Estándar, Foto o Métrica) y <b>Orientación</b> (Vertical u Horizontal). En la página "Pantallas" las doce tarjetas (seis de escritorio y seis de móvil) son <b>instancias</b> de este componente, así que si cambio el componente cambian todas.</p>
+  <figure class="fit fit--set"><img src="memoria/capturas/figma-bento-card.png" alt="Component set Bento Card con sus cinco variantes en Figma"><figcaption><b>Figura 2.</b> <span class="tag">Figma</span> Variantes: Estándar (Cardiología), Foto horizontal (01, Medicina General) y Métrica horizontal con "&lt; 24h" (06, Análisis Clínicos), y las versiones verticales para móvil.</figcaption></figure>
+  <table>
+    <thead><tr><th>Variante</th><th>Uso en Pantallas</th><th>Equivalente en Sass</th></tr></thead>
+    <tbody>
+      <tr><td>Tipo=Estándar, Orientación=Vertical</td><td>02, 03, 04 y 05 (escritorio y móvil)</td><td><code>.card</code></td></tr>
+      <tr><td>Tipo=Foto, Orientación=Horizontal / Vertical</td><td>01 Medicina General</td><td><code>.card--feature</code> · <code>1fr 260px</code> · <code>span 2</code></td></tr>
+      <tr><td>Tipo=Métrica, Orientación=Horizontal / Vertical</td><td>06 Análisis Clínicos</td><td><code>.card--stat</code> · <code>1fr 240px</code> · <code>.card__metric</code> sobre #111315</td></tr>
+    </tbody>
+  </table>
+  <p>En la tarjeta 06 la cifra va sobre un bloque oscuro (#111315, texto blanco al 72 %, unos 9.6:1). Lo puse así para que la fila de abajo no quedara más vacía que la de arriba, que tiene la foto: arriba la imagen queda a la izquierda y abajo el bloque oscuro a la derecha.</p>
+</section>
+
+<section class="sec page-break" aria-labelledby="s3">
+  <div class="sec__head"><span class="sec__num">03</span><span class="sec__eyebrow">UX/UI y accesibilidad</span></div>
+  <h2 id="s3">Accesibilidad WCAG 2.1 AA</h2>
+  <div class="figs figs--2">
+    <div>
+      <table>
+        <thead><tr><th>Par texto / fondo</th><th>Ratio</th><th>AA</th></tr></thead>
+        <tbody>
+          <tr><td>Blanco / #111315</td><td>18.62</td><td class="ok">AAA</td></tr>
+          <tr><td>Blanco / #2B3036</td><td>13.30</td><td class="ok">AAA</td></tr>
+          <tr><td>Blanco / #0066FF</td><td>4.83</td><td class="ok">✓</td></tr>
+          <tr><td>#0066FF / blanco (01–06)</td><td>4.83</td><td class="ok">✓</td></tr>
+          <tr><td>#0066FF / #F5F5F7</td><td>4.44</td><td class="ko">✗ evitado</td></tr>
+          <tr><td>#0052CC / #F5F5F7</td><td>5.63</td><td class="ok">✓</td></tr>
+          <tr><td>#111315 / #F5F5F7</td><td>17.10</td><td class="ok">AAA</td></tr>
+          <tr><td>#525866 / gris claro · blanco</td><td>6.55 · 7.13</td><td class="ok">✓</td></tr>
+          <tr><td>Borde input #7C828D</td><td>3.86</td><td class="ok">1.4.11</td></tr>
+          <tr><td>Blanco 65 % / #111315</td><td>8.21</td><td class="ok">AAA</td></tr>
+          <tr><td>#66A3FF / #111315</td><td>7.31</td><td class="ok">AAA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div><figure class="fit fit--panel"><img src="memoria/capturas/figma-wcag.png" alt="Panel de auditoría WCAG en Figma"><figcaption><b>Figura 3.</b> Panel "Accesibilidad WCAG 2.1 AA" en Figma.</figcaption></figure><figure class="figure--spaced"><img src="memoria/capturas/web-foco-teclado.jpg" alt="Foco de teclado visible en el enlace Especialidades"><figcaption><b>Figura 4.</b> Navegador, barra de navegación completa: tras pulsar Tab, el anillo azul <code>:focus-visible</code> marca "Especialidades".</figcaption></figure></div>
+  </div>
+  <div class="callout callout--blue"><b>Problema que encontré:</b> el azul <code>#0066FF</code> cumple AA con texto blanco encima (4.83:1), pero como texto pequeño sobre el gris <code>#F5F5F7</code> se queda en <b>4.44:1</b>. Por eso los números 01–06 y los asteriscos van siempre sobre fondo blanco (4.83:1), y si hace falta texto azul sobre el gris uso <code>#0052CC</code> (5.63:1). Los puntos azules de los eyebrows son decorativos y no cuentan como texto.</div>
+  <ul>
+    <li><b>Foco visible (2.4.7):</b> <code>:focus-visible</code> con un anillo azul de 3px y separación de 3px (en el footer, #66A3FF); no aparece al hacer clic con el ratón.</li>
+    <li><b>Áreas táctiles:</b> botones y enlaces de 44px como mínimo, inputs de 48px y tarjeta Bento entera clicable (el <code>::after</code> del enlace cubre toda la tarjeta). Lo medí a 390px y lo único que queda por debajo es el enlace "Unsplash", que va dentro de una frase (los enlaces en línea son una excepción).</li>
+    <li><b>Semántica:</b> landmarks, enlace "Saltar al contenido", <code>aria-labelledby</code> en las secciones y tarjetas, <code>aria-label</code> único en cada "Reservar", <code>aria-required</code>, <code>aria-describedby</code> y <code>aria-hidden</code> en decoraciones.</li>
+    <li><b>Movimiento:</b> <code>prefers-reduced-motion</code> desactiva el pulso del indicador, las flechas animadas y la animación del menú.</li>
+  </ul>
+</section>
+
+<section class="sec page-break" aria-labelledby="s4">
+  <div class="sec__head"><span class="sec__num">04</span><span class="sec__eyebrow">Navegación responsive</span></div>
+  <h2 id="s4">Menú hamburguesa móvil</h2>
+  <p><b>En escritorio (1440px)</b> la barra lleva el logo, los enlaces Especialidades, El Centro y Contacto y el botón negro "Pedir cita"; la hamburguesa está oculta. <b>En móvil (390px)</b> solo quedan el logo a la izquierda y el botón hamburguesa de 44 × 44 a la derecha. Al pulsarlo se abre un panel con los enlaces (48px de alto) y "Pedir cita" a todo el ancho.</p>
+  <div class="figs figs--3">
+    <figure><img src="memoria/capturas/web-390-viewport.jpg" alt="Web a 390px con menú cerrado"><figcaption><b>Figura 5.</b> Navegador a 390px: menú cerrado.</figcaption></figure>
+    <figure><img src="memoria/capturas/web-390-menu.jpg" alt="Web a 390px con menú abierto"><figcaption><b>Figura 6.</b> Navegador: menú abierto (<code>aria-expanded="true"</code>).</figcaption></figure>
+    <figure><img src="memoria/capturas/figma-mobile-menu.png" alt="Frame de Figma con el menú móvil abierto"><figcaption><b>Figura 7.</b> Figma: "Mobile - 390px · Menú abierto".</figcaption></figure>
+  </div>
+  <pre><code>&lt;button class="nav-toggle" type="button" aria-controls="primary-nav"
+        aria-expanded="false" aria-label="Abrir menú"&gt; … &lt;/button&gt;
+
+function setOpen(open) {
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  nav.classList.toggle('is-open', open);
+}
+nav.addEventListener('click', e =&gt; { if (e.target.closest('a')) setOpen(false); });</code></pre>
+  <ul>
+    <li><b>Animación:</b> <code>opacity</code> y <code>translateY(-8px) scale(.98)</code> con <code>cubic-bezier(0.22, 1, 0.36, 1)</code>. Cerrado tiene <code>visibility: hidden</code> para que con el tabulador no se pueda llegar a los enlaces ocultos.</li>
+    <li><b>Cierre:</b> se cierra al pulsar un enlace, con <kbd>Escape</kbd> (el foco vuelve al botón) y al pasar a escritorio. Mientras se redimensiona la ventana, la clase <code>.is-resizing</code> quita las transiciones para que el menú no parpadee.</li>
+    <li><b>Sin JavaScript</b> (<code>html.no-js</code>) el botón no aparece y los enlaces se ven apilados.</li>
+    <li><b>Pruebas en el navegador:</b> el botón mide 44 × 44 y empieza con <code>aria-expanded="false"</code> y "Abrir menú". Al pulsarlo cambia a <code>"true"</code> y "Cerrar menú", y al pulsar "El Centro" se cierra y baja a <code>#centro</code>. No sale scroll horizontal.</li>
+  </ul>
+</section>
+
+<section class="sec page-break" aria-labelledby="s5">
+  <div class="sec__head"><span class="sec__num">05</span><span class="sec__eyebrow">Página "Pantallas"</span></div>
+  <h2 id="s5">Desktop 1440px · Figma frente al navegador</h2>
+  <div class="figs figs--2">
+    <figure class="fit fit--tall"><img src="memoria/capturas/figma-desktop-1440.png" alt="Frame Desktop 1440 en Figma"><figcaption><b>Figura 8.</b> <span class="tag">Figma</span> "Desktop - 1440px".</figcaption></figure>
+    <figure class="fit fit--tall"><img src="memoria/capturas/web-1440-full.jpg" alt="Web completa a 1440px"><figcaption><b>Figura 9.</b> <span class="tag tag--blue">Navegador</span> index.html a 1440px.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec page-break" aria-labelledby="s5b">
+  <h2 id="s5b">Mobile 390px · Figma frente al navegador</h2>
+  <p class="muted">En móvil todo va en una columna con márgenes de 24px, H1 a 36px y H2 a 28px, botones a todo el ancho y las tarjetas Bento una debajo de otra. La página entera a 390px es muy larga y no se leería, así que comparo la barra superior y el hero completos.</p>
+  <div class="figs figs--2">
+    <figure><div class="shot shot--mobile"><img src="memoria/capturas/figma-mobile-header.png" alt="Barra superior del frame Mobile 390 en Figma"><img src="memoria/capturas/figma-mobile-hero.png" alt="Sección Hero del frame Mobile 390 en Figma"></div><figcaption><b>Figura 10.</b> <span class="tag">Figma</span> "Mobile - 390px": barra superior y Hero completos (390 × 987).</figcaption></figure>
+    <figure><div class="shot shot--mobile"><img src="memoria/capturas/web-390-hero.png" alt="Barra superior y Hero de la web a 390px"></div><figcaption><b>Figura 11.</b> <span class="tag tag--blue">Navegador</span> index.html a 390px: barra superior y Hero completos (390 × 998).</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec page-break" aria-labelledby="s6">
+  <div class="sec__head"><span class="sec__num">06</span><span class="sec__eyebrow">Código</span></div>
+  <h2 id="s6">Arquitectura HTML5 y Sass</h2>
+  <pre><code>header.header &gt; .header__bar   logo · button.nav-toggle · nav#primary-nav
+main#main
+  section.hero            píldora · h1 · 2 CTA · figure (img + chip + .hero__metric)
+  section#especialidades  .bento (4 col) · 6 × article.card  (01 y 06 = --feature / --stat)
+  section#centro          figure 7fr · .info__content 5fr · ul.pillars (3 métricas)
+  section#cita            .booking__intro · form (3 campos, 48px)
+footer#contacto           CTA · address · horario · enlaces · wordmark decorativo</code></pre>
+  <pre><code>scss/
+├── main.scss                   // solo @use
+├── abstracts/_variables.scss   // 6 colores + derivados, $type-scale, espaciado, radios, breakpoints
+├── abstracts/_mixins.scss      // rem() · respond-to · flex-layout · button-variant · type() (+ focus-ring)
+├── base/_reset.scss            // address normal · font: inherit · :focus-visible · .eyebrow
+├── base/_animations.scss       // @keyframes reveal-up · [data-reveal] · prefers-reduced-motion
+├── components/_buttons.scss · _cards.scss (Bento) · _forms.scss
+└── layout/_header.scss (hamburguesa) · _hero.scss · _sections.scss · _footer.scss</code></pre>
+  <h3>Función <code>rem()</code> y los 4 mixins</h3>
+  <pre><code>@function rem($px, $base: 16px) { @return math.div($px, $base) * 1rem; }   // rem(56px) → 3.5rem
+
+@mixin respond-to($bp)  { @media (min-width: map.get($breakpoints, $bp)) { @content; } }
+@mixin flex-layout($direction, $justify, $align, $gap, $wrap) { display: flex; … }   // = Auto Layout
+@mixin button-variant($bg, $bg-hover, $color, $border, $color-hover) { … &amp;:hover { … } }
+@mixin type($name) { font-family; font-size: rem(…); font-weight; line-height; letter-spacing; }
+
+.btn--primary   { @include button-variant($color-primary,   $color-primary-hover,   $color-white); }
+.btn--secondary { @include button-variant($color-secondary, $color-secondary-hover, $color-white); }
+.bento { display: grid; gap: $space-sm;
+  @include respond-to('desktop') { grid-template-columns: repeat(4, 1fr); } }
+.bento__item--wide { @include respond-to('tablet') { grid-column: span 2; } }</code></pre>
+  <p>Con <code>rem()</code> paso los píxeles de Figma a <code>rem</code>, así el texto se adapta si el usuario cambia el tamaño de letra del navegador (criterio 1.4.4). <code>type()</code> aplica un estilo de texto de Figma entero (con el letter-spacing) y <code>flex-layout()</code> es lo más parecido al Auto Layout.</p>
+  <div class="callout callout--blue"><b>Animaciones al hacer scroll.</b> En <code>js/main.js</code> uso <code>IntersectionObserver</code>: cuando un elemento con <code>[data-reveal]</code> entra en pantalla le añado <code>.is-visible</code>, y en Sass eso lanza un <i>fade-up</i> de 24px con <code>cubic-bezier(0.16, 1, 0.3, 1)</code>. Las tarjetas Bento y las cifras entran una detrás de otra con un retraso de <code>var(--reveal-index) × 90ms</code>. El contenido solo se oculta si hay JS y el usuario no ha pedido reducir el movimiento; con <code>prefers-reduced-motion: reduce</code>, sin JS o al imprimir se ve todo directamente.</div>
+</section>
+
+<section class="sec page-break" aria-labelledby="s7">
+  <div class="sec__head"><span class="sec__num">07</span><span class="sec__eyebrow">Comparación</span></div>
+  <h2 id="s7">Tabla comparativa Figma ↔ Sass</h2>
+  <table>
+    <thead><tr><th>#</th><th>Elemento</th><th>Valor Figma</th><th>Valor Sass / CSS</th><th>Coincide</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Botón primario</td><td><code>color/primary</code> #111315</td><td><code>$color-primary</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>2</td><td>Hover primario</td><td><code>color/primary-hover</code> #2B3036</td><td><code>$color-primary-hover</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>3</td><td>Botón secundario y números</td><td><code>color/secondary</code> #0066FF</td><td><code>$color-secondary</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>4</td><td>Fondo / tarjetas</td><td>#F5F5F7 / #FFFFFF</td><td><code>$color-bg</code> / <code>$color-bg-alt</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>5</td><td>Texto secundario</td><td><code>color/text-muted</code> #525866</td><td><code>$color-text-muted</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>6</td><td>H1 escritorio</td><td>Jakarta ExtraBold 56 · 108 % · −3 %</td><td><code>type('h1')</code> 3.5rem · 800 · 1.08 · −0.03em</td><td class="ok">✓ Sí</td></tr>
+      <tr><td>7</td><td>H2 / H1 móvil</td><td>40 · Mobile/H1 36 · Mobile/H2 28</td><td>2.5rem · 2.25rem · 1.75rem</td><td class="ok">✓ Sí</td></tr>
+      <tr><td>8</td><td>Cuerpo</td><td>Inter Regular 16 · 160 %</td><td><code>type('body')</code> 1rem · 400 · 1.6</td><td class="ok">✓ Sí</td></tr>
+      <tr><td>9</td><td>Botón</td><td>padding 16/24 · radio 8 · mín. 48</td><td><code>rem(16px) rem(24px)</code> · <code>$radius-control</code> · <code>$input-height</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>10</td><td>Tarjeta Bento</td><td>padding 24 · radio 16 · borde 1px 8 %</td><td><code>$space-md</code> · <code>$radius-card</code> · <code>$border-hairline</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>11</td><td>Retícula Bento</td><td>4 columnas · gap 16 · 01 y 06 dobles</td><td><code>repeat(4, 1fr)</code> · <code>$space-sm</code> · <code>span 2</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>12</td><td>Columnas del Hero</td><td>625 / 511 px (1.1 / 0.9)</td><td><code>1.1fr 0.9fr</code> · gap <code>$space-xl</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>13</td><td>Input</td><td>minHeight 48 · borde #7C828D</td><td><code>$input-height</code> · <code>$color-border-input</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>14</td><td>Hamburguesa</td><td>Nav Toggle 44 × 44</td><td><code>$touch-target</code> 44px</td><td class="ok">✓ Sí</td></tr>
+      <tr><td>15</td><td>Formulario</td><td>600px · padding 32</td><td><code>$form-max</code> · <code>$space-lg</code></td><td class="ok">✓ Sí</td></tr>
+      <tr><td>16</td><td>Sombra de la métrica flotante</td><td>Shadow/Raised Y 24 · blur 48 · 12 %</td><td><code>$shadow-raised</code></td><td class="ok">✓ Sí</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="sec page-break" aria-labelledby="s8">
+  <div class="sec__head"><span class="sec__num">08</span><span class="sec__eyebrow">Figma ↔ navegador</span></div>
+  <h2 id="s8">Tres correcciones visuales (+1)</h2>
+  <div class="fix"><span class="fix__n">1</span><div><h3>La dirección del footer en cursiva</h3><dl>
+    <dt>Figma</dt><dd>"Calle Salud, 12 · 28001 Madrid" en Inter Regular.</dd>
+    <dt>Navegador</dt><dd>Aparecía en cursiva: la hoja de estilos por defecto aplica <code>font-style: italic</code> a <code>&lt;address&gt;</code>.</dd>
+    <dt>Solución</dt><dd><code>address { font-style: normal; }</code> en <code>_reset.scss</code>.</dd></dl></div></div>
+  <div class="fix"><span class="fix__n">2</span><div><h3>Contraste del azul sobre el fondo gris</h3><dl>
+    <dt>Figma</dt><dd>Figma no avisa del contraste: los números azules parecían correctos sobre cualquier fondo.</dd>
+    <dt>Navegador</dt><dd>Al calcular el contraste con la fórmula de WCAG, #0066FF sobre #F5F5F7 da 4.44:1, menos del 4.5:1 que hace falta.</dd>
+    <dt>Solución</dt><dd>Las tarjetas son blancas (4.83:1) y para texto azul sobre el gris uso <code>$color-secondary-hover</code> (#0052CC, 5.63:1). Lo apunté también en el panel WCAG de Figma.</dd></dl></div></div>
+  <div class="fix"><span class="fix__n">3</span><div><h3>Herencia de fuente en los inputs</h3><dl>
+    <dt>Figma</dt><dd>El placeholder del Form Field usa Inter 16.</dd>
+    <dt>Navegador</dt><dd>Sin una regla explícita, los inputs y el select usan la fuente del sistema a ~13px, porque los controles no heredan la fuente del <code>body</code>.</dd>
+    <dt>Solución</dt><dd><code>button, input, select, textarea { font: inherit; }</code>, <code>@include type('body')</code> en <code>.form__input</code> y <code>appearance: none</code> con un chevron SVG en el select.</dd></dl></div></div>
+  <div class="fix fix--wide"><span class="fix__n">+</span><div><h3>La flecha del desplegable</h3><p>Cada navegador dibuja la flecha del select a su manera, así que no coincidía con la de Figma. Ahora las dos usan el mismo SVG: path <code>M6 9l6 6 6-6</code>, 18 × 18 px, trazo de 1.5 px con los extremos redondeados, color #111315 y a 16 px del borde. En Sass quito la flecha nativa con <code>appearance: none</code> (más los prefijos <code>-webkit-</code>/<code>-moz-</code> y <code>::-ms-expand</code>).</p></div></div>
+  <div class="figs figs--chevron">
+    <figure><img src="memoria/capturas/figma-form-field.png" alt="Componente Form Field en Figma con chevron vectorial"><figcaption><b>Figura 12.</b> <span class="tag">Figma</span> Form Field con el chevron como vector.</figcaption></figure>
+    <figure><img src="memoria/capturas/web-select.png" alt="Select personalizado en el navegador"><figcaption><b>Figura 13.</b> <span class="tag tag--blue">Navegador</span> <code>select.form__input</code> con <code>appearance: none</code>.</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec page-break" aria-labelledby="s9">
+  <div class="sec__head"><span class="sec__num">09</span><span class="sec__eyebrow">Cambio obligatorio</span></div>
+  <h2 id="s9">Fase IV: rediseño del Hero promocional</h2>
+  <figure class="fit fit--before"><img src="memoria/capturas/figma-hero-original.png" alt="Frame Hero Original en Figma"><figcaption><b>Figura 14 · ANTES.</b> <span class="tag">Figma</span> "Hero Original (Antes de Fase IV)".</figcaption></figure>
+  <figure class="fit fit--after"><img src="memoria/capturas/web-1440-hero.jpg" alt="Hero promocional en el navegador (ventana completa de 1440 × 900)"><figcaption><b>Figura 15 · DESPUÉS.</b> <span class="tag tag--blue">Navegador</span> Hero promocional a 1440px (ventana completa).</figcaption></figure>
+  <div class="ba">
+    <div><h3>Antes</h3><ul><li>Fondo blanco plano y columnas simétricas 50/50.</li><li>H1 institucional "Tu salud en manos de especialistas".</li><li>Un único botón "Pedir cita".</li><li>Retrato posado; sin promoción ni datos.</li></ul></div>
+    <div><h3>Después</h3><ul><li>Dos columnas 1.1fr / 0.9fr sobre gris.</li><li><b>Píldora</b> "Campaña Salud Preventiva · 20% dto. en chequeo integral".</li><li>H1 nuevo: "Diagnóstico médico de precisión, sin esperas".</li><li><b>Dos CTA</b>: primario #111315 y secundario #0066FF.</li><li><b>Tarjeta métrica</b> flotante "99,2% satisfacción · Resultados en &lt; 24h" e indicador "Consultas disponibles hoy".</li></ul></div>
+  </div>
+</section>
+
+<section class="sec page-break" aria-labelledby="s10">
+  <div class="sec__head"><span class="sec__num">10</span><span class="sec__eyebrow">Cierre</span></div>
+  <h2 id="s10">Compilación y reflexión</h2>
+  <pre><code>npx sass scss/main.scss css/main.css                     # compilar
+npx sass --watch scss/main.scss:css/main.css             # compilar al guardar
+git remote -v  →  https://github.com/mmontes-vicente/Practica-Figma-a-Sass-HealthCare.git</code></pre>
+  <p>El diseño lo cambié tres veces durante la práctica, y lo que más me ha servido es tener los colores, tipografías y espaciados como variables. Cada vez que cambiaba el estilo tocaba sobre todo las variables de Figma y <code>_variables.scss</code>, y los mixins (<code>type()</code>, <code>button-variant()</code>, <code>flex-layout()</code>) se encargaban de que el cambio llegara a todos los componentes sin rehacer el HTML.</p>
+  <p>También me he dado cuenta de que estas webs se ven bien por lo que quitan más que por lo que añaden: una tipografía para los títulos, un solo color de acento, bordes finos en vez de sombras fuertes y fotos reales. El grid Bento me ha permitido mezclar tarjetas de dos tamaños sin que quede la típica cuadrícula de iconos.</p>
+  <p>Por último, he aprendido a comprobar el contraste en vez de fiarme de lo que veo. El azul cumplía AA con texto blanco encima, pero no como texto pequeño sobre el fondo gris, y eso solo lo vi al calcularlo.</p>
+  <div class="callout"><b>Cosas que mejoraría:</b> validar el formulario con mensajes en <code>aria-live</code>, que el foco no pueda salir del menú cuando está abierto, usar imágenes AVIF/WebP con <code>srcset</code> y exportar las variables de Figma a Sass de forma automática.</div>
+</section>
+
+</main>
+</body>
+</html>

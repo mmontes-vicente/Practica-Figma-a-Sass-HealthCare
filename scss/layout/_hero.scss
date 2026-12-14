@@ -1,0 +1,192 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Hero
+.hero {
+  padding-block: $space-lg $space-xl;
+
+  @include respond-to('desktop') {
+    padding-block: $space-xl rem(96px);
+  }
+
+  &__inner {
+    display: grid;
+    gap: $space-lg;
+
+    @include respond-to('desktop') {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: $space-xl;
+      align-items: center;
+    }
+  }
+
+  &__content {
+    @include flex-layout(column, flex-start, flex-start, $space-md);
+  }
+
+  // Píldora de la campaña
+  &__pill {
+    @include flex-layout(row, flex-start, center, rem(10px));
+    @include type('small');
+    font-weight: $fw-medium;
+    padding: rem(6px) rem(14px) rem(6px) rem(6px);
+    background-color: $color-surface;
+    border: $border-hairline;
+    border-radius: $radius-card;
+    color: $color-primary;
+
+    @include respond-to('tablet') {
+      border-radius: $radius-pill;
+    }
+  }
+
+  &__pill-tag {
+    flex-shrink: 0;
+    padding: rem(4px) rem(10px);
+    border-radius: $radius-pill;
+    background-color: $color-secondary;
+    color: $color-white;
+    font-size: rem(12px);
+    font-weight: $fw-semibold;
+    letter-spacing: 0.02em;
+  }
+
+  &__title {
+    max-width: 14ch;
+  }
+
+  &__subtitle {
+    font-size: rem(18px);
+    line-height: 1.55;
+    color: $color-text-muted;
+    max-width: 44ch;
+  }
+
+  &__actions {
+    @include flex-layout(column, flex-start, stretch, rem(12px));
+    width: 100%;
+    margin-top: $space-xs;
+
+    @include respond-to('tablet') {
+      flex-direction: row;
+      width: auto;
+    }
+  }
+
+  &__trust {
+    @include flex-layout(row, flex-start, center, rem(12px));
+    @include type('small');
+    color: $color-text-muted;
+    margin-top: $space-xs;
+  }
+
+  &__avatars {
+    display: flex;
+
+    img {
+      width: rem(32px);
+      height: rem(32px);
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid $color-bg;
+
+      & + img {
+        margin-left: rem(-10px);
+      }
+    }
+  }
+
+  // Foto y tarjeta de cifras
+  &__media {
+    position: relative;
+
+    img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 70% center;
+      border-radius: $radius-card;
+
+      @include respond-to('desktop') {
+        aspect-ratio: 4 / 5;
+      }
+    }
+  }
+
+  &__metric {
+    position: absolute;
+    left: $space-sm;
+    right: $space-sm;
+    bottom: $space-sm;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: $space-sm;
+    background-color: rgba($color-surface, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: $border-hairline;
+    border-radius: $radius-card;
+    box-shadow: $shadow-raised;
+
+    @include respond-to('desktop') {
+      left: -$space-lg;
+      right: auto;
+      bottom: $space-lg;
+      min-width: rem(320px);
+      padding: $space-md;
+    }
+  }
+
+  &__metric-item {
+    @include flex-layout(column, flex-start, flex-start, rem(4px));
+
+    & + & {
+      padding-left: $space-sm;
+      border-left: $border-hairline;
+    }
+
+    strong {
+      @include type('metric');
+      font-size: rem(28px);
+
+      @include respond-to('desktop') {
+        font-size: rem(36px);
+      }
+    }
+
+    span {
+      @include type('small');
+      color: $color-text-muted;
+    }
+  }
+
+  &__live {
+    position: absolute;
+    top: $space-sm;
+    left: $space-sm;
+    @include flex-layout(row, flex-start, center, $space-xs);
+    padding: rem(6px) rem(12px);
+    background-color: rgba($color-primary, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: $radius-pill;
+    color: $color-white;
+    font-size: rem(13px);
+    font-weight: $fw-medium;
+  }
+
+  &__dot {
+    width: rem(8px);
+    height: rem(8px);
+    border-radius: 50%;
+    background-color: #34D399;
+    box-shadow: 0 0 0 0 rgba(#34D399, 0.6);
+    animation: pulse 2s infinite;
+  }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(#34D399, 0.6); }
+  70% { box-shadow: 0 0 0 8px rgba(#34D399, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(#34D399, 0); }
+}

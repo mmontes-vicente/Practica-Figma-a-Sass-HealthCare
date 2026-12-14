@@ -1,0 +1,69 @@
+@use 'sass:math';
+@use 'sass:map';
+@use 'variables' as *;
+
+// Funciones y mixins
+
+// Función para pasar px a rem
+@function rem($px, $base: 16px) {
+  @if math.unit($px) != 'px' and math.is-unitless($px) == false {
+    @error 'rem() espera un valor en px, recibido: #{$px}';
+  }
+  @if math.is-unitless($px) {
+    $px: $px * 1px;
+  }
+  @return math.div($px, $base) * 1rem;
+}
+
+// Mixin responsive (mobile-first)
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @error 'Breakpoint "#{$breakpoint}" no existe en $breakpoints.';
+  }
+}
+
+// Mixin flexbox, como el Auto Layout de Figma
+@mixin flex-layout($direction: row, $justify: flex-start, $align: stretch, $gap: 0, $wrap: nowrap) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  flex-wrap: $wrap;
+  gap: $gap;
+}
+
+// Mixin para los colores de los botones
+@mixin button-variant($bg, $bg-hover, $color: $color-white, $border: $bg, $color-hover: $color) {
+  background-color: $bg;
+  color: $color;
+  border: 1px solid $border;
+
+  &:hover {
+    background-color: $bg-hover;
+    color: $color-hover;
+
+    @if $border == $bg {
+      border-color: $bg-hover;
+    }
+  }
+}
+
+// Mixin de tipografía (usa $type-scale)
+@mixin type($name) {
+  $style: map.get($type-scale, $name);
+  font-family: map.get($style, family);
+  font-size: rem(map.get($style, size));
+  font-weight: map.get($style, weight);
+  line-height: map.get($style, lh);
+  letter-spacing: map.get($style, tracking);
+}
+
+// Mixin del borde de foco
+@mixin focus-ring($color: $color-focus) {
+  outline: $focus-ring solid $color;
+  outline-offset: 3px;
+}

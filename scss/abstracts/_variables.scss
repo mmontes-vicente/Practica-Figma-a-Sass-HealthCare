@@ -1,0 +1,90 @@
+// Variables de color
+$color-primary: #111315; // texto y botón principal
+$color-primary-hover: #2B3036;
+$color-secondary: #0066FF; // azul de acento
+$color-bg: #F5F5F7; // fondo
+$color-bg-alt: #FFFFFF; // tarjetas
+$color-text-muted: #525866;
+
+$color-text: $color-primary;
+$color-surface: $color-bg-alt;
+$color-secondary-hover: #0052CC; // hover del azul
+$color-line: rgba(17, 19, 21, 0.08);
+$color-line-strong: rgba(17, 19, 21, 0.16);
+$color-border-input: #7C828D; // borde de los inputs
+$color-on-dark: #FFFFFF;
+$color-on-dark-muted: rgba(255, 255, 255, 0.65);
+$color-accent-on-dark: #66A3FF;
+$color-focus: $color-secondary;
+$color-white: #FFFFFF;
+
+// Variables de tipografía
+$font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+$font-body: 'Inter', system-ui, sans-serif;
+
+$fw-regular: 400;
+$fw-medium: 500;
+$fw-semibold: 600;
+$fw-bold: 700;
+$fw-extrabold: 800;
+
+$tracking-display: -0.03em; // H1 / H2
+$tracking-heading: -0.02em; // H3
+
+// (fuente, tamaño, peso, line-height, tracking)
+$type-scale: (
+  'h1':      (size: 56px, weight: $fw-extrabold, lh: 1.08, family: $font-heading, tracking: $tracking-display),
+  'h2':      (size: 40px, weight: $fw-bold,      lh: 1.15, family: $font-heading, tracking: $tracking-display),
+  'h3':      (size: 20px, weight: $fw-bold,      lh: 1.4, family: $font-heading, tracking: $tracking-heading),
+  'body':    (size: 16px, weight: $fw-regular,   lh: 1.6, family: $font-body,    tracking: 0),
+  'small':   (size: 14px, weight: $fw-regular,   lh: 1.4, family: $font-body,    tracking: 0),
+  'btn':     (size: 16px, weight: $fw-semibold,  lh: 1.0, family: $font-body,    tracking: -0.01em),
+  'eyebrow': (size: 13px, weight: $fw-semibold,  lh: 1.4, family: $font-body,    tracking: 0.06em),
+  'metric':  (size: 40px, weight: $fw-extrabold, lh: 1.0, family: $font-heading, tracking: $tracking-display),
+);
+
+// Títulos en móvil
+$fs-h1-mobile: 36px;
+$fs-h2-mobile: 28px;
+
+// Espaciados
+$space-xs: 8px;
+$space-sm: 16px;
+$space-md: 24px;
+$space-lg: 32px;
+$space-xl: 64px;
+
+// Radios, bordes y sombras
+$radius-control: 8px;
+$radius-card: 16px;
+$radius-pill: 999px;
+$border-hairline: 1px solid $color-line;
+$shadow-card: 0 1px 2px rgba(17, 19, 21, 0.04), 0 8px 24px rgba(17, 19, 21, 0.04);
+$shadow-raised: 0 24px 48px rgba(17, 19, 21, 0.12);
+
+// Layout
+$container-max: 1200px;
+$form-max: 600px;
+$gutter-mobile: 24px;
+$header-height: 64px;
+$touch-target: 44px;
+$input-height: 48px;
+$focus-ring: 3px;
+
+// Breakpoints
+$breakpoints: (
+  'mobile': 390px,
+  'tablet': 768px,
+  'desktop': 1024px,
+  'wide': 1440px,
+);
+
+// Transiciones
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+$transition: 0.3s $ease-out;
+
+// Animación al hacer scroll
+$ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+$reveal-duration: 0.9s;
+$reveal-distance: 24px;
+$reveal-stagger: 90ms;

@@ -1,0 +1,202 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Cabecera
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding-block: rem(12px);
+
+  &__bar {
+    position: relative;
+    @include flex-layout(row, space-between, center, $space-md);
+    min-height: $header-height;
+    padding: $space-xs $space-xs $space-xs $space-sm;
+    background-color: rgba($color-surface, 0.86);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border: $border-hairline;
+    border-radius: $radius-card;
+    box-shadow: 0 1px 2px rgba($color-primary, 0.04);
+  }
+}
+
+// Logo
+.logo {
+  @include flex-layout(row, flex-start, center, rem(10px));
+  min-height: $touch-target;
+  font-family: $font-heading;
+  font-weight: $fw-extrabold;
+  font-size: rem(19px);
+  letter-spacing: $tracking-display;
+  color: $color-primary;
+
+  img {
+    width: rem(32px);
+    height: rem(32px);
+  }
+}
+
+// Botón hamburguesa
+.nav-toggle {
+  display: none;
+  width: $touch-target;
+  height: $touch-target;
+  align-items: center;
+  justify-content: center;
+  background-color: $color-primary;
+  border: 0;
+  border-radius: $radius-control;
+  cursor: pointer;
+
+  .js & {
+    display: inline-flex;
+
+    @include respond-to('tablet') {
+      display: none;
+    }
+  }
+
+  // Dos rayas que se convierten en una X
+  &__bars {
+    position: relative;
+    width: rem(18px);
+    height: rem(10px);
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background-color: $color-white;
+      transition: transform $transition, top $transition, bottom $transition;
+    }
+
+    &::before { top: 0; }
+    &::after { bottom: 0; }
+  }
+
+  &[aria-expanded='true'] &__bars {
+    &::before { top: 4px; transform: rotate(45deg); }
+    &::after { bottom: 4px; transform: rotate(-45deg); }
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+// Menú
+.nav {
+  // Móvil: panel desplegable
+  .js & {
+    position: absolute;
+    top: calc(100% + #{$space-xs});
+    left: 0;
+    right: 0;
+    padding: $space-xs $space-sm $space-sm;
+    background-color: $color-surface;
+    border: $border-hairline;
+    border-radius: $radius-card;
+    box-shadow: $shadow-raised;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    transition: opacity $transition, transform $transition, visibility 0s linear 0.3s;
+
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity $transition, transform $transition, visibility 0s;
+    }
+  }
+
+  // Sin transiciones al redimensionar (evita el parpadeo)
+  .is-resizing &,
+  .is-resizing & * {
+    transition: none !important;
+  }
+
+  // Escritorio
+  @include respond-to('tablet') {
+    .js &,
+    & {
+      position: static;
+      @include flex-layout(row, flex-end, center, $space-md);
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+  }
+
+  &__list {
+    @include flex-layout(column, flex-start, stretch);
+
+    @include respond-to('tablet') {
+      flex-direction: row;
+      gap: rem(4px);
+    }
+  }
+
+  &__item + &__item {
+    border-top: $border-hairline;
+
+    @include respond-to('tablet') {
+      border-top: 0;
+    }
+  }
+
+  &__link {
+    @include flex-layout(row, space-between, center);
+    min-height: $input-height;
+    font-family: $font-heading;
+    font-size: rem(20px);
+    font-weight: $fw-bold;
+    letter-spacing: $tracking-heading;
+    color: $color-primary;
+    transition: color $transition, background-color $transition;
+
+    &::after {
+      content: '→';
+      font-family: $font-body;
+      color: $color-text-muted;
+      @include respond-to('tablet') { content: none; }
+    }
+
+    @include respond-to('tablet') {
+      min-height: $touch-target;
+      padding-inline: rem(14px);
+      font-family: $font-body;
+      font-size: rem(15px);
+      font-weight: $fw-medium;
+      letter-spacing: 0;
+      color: $color-text-muted;
+      border-radius: $radius-control;
+
+      &:hover {
+        color: $color-primary;
+        background-color: $color-bg;
+      }
+    }
+  }
+
+  &__cta {
+    margin-top: $space-sm;
+    width: 100%;
+
+    @include respond-to('tablet') {
+      margin-top: 0;
+      width: auto;
+    }
+  }
+}
