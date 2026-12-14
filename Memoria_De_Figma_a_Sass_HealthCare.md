@@ -9,7 +9,7 @@
 | **Letra DNI · Temática** | R · HealthCare · centro médico |
 | **Alumno/a** | Miguel Montes Vicente |
 | **Archivo de Figma** | <https://www.figma.com/design/FRCb8c1HCi0UN8sPNcHg4L/Practica-Figma-a-Sass---HealthCare?node-id=0-1> |
-| **Repositorio GitHub** (`git remote -v`) | <https://github.com/mmontes-vicente/Practica-Figma-a-Sass-HealthCare> |
+| **Repositorio GitHub** | <https://github.com/mmontes-vicente/Practica-Figma-a-Sass-HealthCare> |
 | **Fecha** | Diciembre de 2026 |
 
 ---
