@@ -63,7 +63,7 @@ h3 {
 }
 
 h1 {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Outfit", system-ui, sans-serif;
   font-size: 3.5rem;
   font-weight: 800;
   line-height: 1.08;
@@ -77,7 +77,7 @@ h1 {
 }
 
 h2 {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Outfit", system-ui, sans-serif;
   font-size: 2.5rem;
   font-weight: 700;
   line-height: 1.15;
@@ -91,7 +91,7 @@ h2 {
 }
 
 h3 {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Outfit", system-ui, sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1.4;
@@ -442,7 +442,7 @@ p {
   color: #FFFFFF;
 }
 .card__metric strong {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Outfit", system-ui, sans-serif;
   font-size: 2.5rem;
   font-weight: 800;
   line-height: 1;
@@ -598,7 +598,7 @@ p {
   flex-wrap: nowrap;
   gap: 0.625rem;
   min-height: 44px;
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Outfit", system-ui, sans-serif;
   font-weight: 800;
   font-size: 1.1875rem;
   letter-spacing: -0.03em;
@@ -764,7 +764,7 @@ p {
   flex-wrap: nowrap;
   gap: 0;
   min-height: 48px;
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Outfit", system-ui, sans-serif;
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -974,7 +974,7 @@ p {
   border-left: 1px solid rgba(17, 19, 21, 0.08);
 }
 .hero__metric-item strong {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Outfit", system-ui, sans-serif;
   font-size: 2.5rem;
   font-weight: 800;
   line-height: 1;
@@ -1161,7 +1161,7 @@ p {
   border-bottom: 1px solid rgba(17, 19, 21, 0.08);
 }
 .pillars__value {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Outfit", system-ui, sans-serif;
   font-size: 2.5rem;
   font-weight: 800;
   line-height: 1;
@@ -1361,7 +1361,7 @@ p {
   }
 }
 .footer__wordmark {
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Outfit", system-ui, sans-serif;
   font-weight: 800;
   font-size: clamp(4rem, 15vw, 13.375rem);
   line-height: 0.8;
