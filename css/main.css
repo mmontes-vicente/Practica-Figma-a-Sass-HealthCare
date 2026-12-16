@@ -872,11 +872,23 @@ p {
 .hero__title {
   max-width: 14ch;
 }
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero__title {
+    font-size: clamp(3rem, 1.5rem + 3.14vw, 3.5rem);
+    max-width: 18ch;
+  }
+}
 .hero__subtitle {
   font-size: 1.125rem;
   line-height: 1.55;
   color: #525866;
   max-width: 44ch;
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .hero__subtitle {
+    font-size: 1.25rem;
+    max-width: 52ch;
+  }
 }
 .hero__actions {
   display: flex;

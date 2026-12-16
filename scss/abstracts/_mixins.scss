@@ -26,6 +26,17 @@
   }
 }
 
+// Mixin para un rango entre dos breakpoints (ej. solo tablet)
+@mixin respond-between($from, $to) {
+  @if map.has-key($breakpoints, $from) and map.has-key($breakpoints, $to) {
+    @media (min-width: map.get($breakpoints, $from)) and (max-width: map.get($breakpoints, $to) - 0.02px) {
+      @content;
+    }
+  } @else {
+    @error 'Breakpoint "#{$from}" o "#{$to}" no existe en $breakpoints.';
+  }
+}
+
 // Mixin flexbox, como el Auto Layout de Figma
 @mixin flex-layout($direction: row, $justify: flex-start, $align: stretch, $gap: 0, $wrap: nowrap) {
   display: flex;
