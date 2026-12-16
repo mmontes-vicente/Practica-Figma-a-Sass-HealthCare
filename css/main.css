@@ -870,24 +870,24 @@ p {
   letter-spacing: 0.02em;
 }
 .hero__title {
-  max-width: 14ch;
+  font-size: clamp(2.125rem, 1.5rem + 3.125vw, 3.5rem);
+  max-width: 18ch;
 }
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (min-width: 1024px) {
   .hero__title {
-    font-size: clamp(3rem, 1.5rem + 3.14vw, 3.5rem);
-    max-width: 18ch;
+    max-width: 14ch;
   }
 }
 .hero__subtitle {
-  font-size: 1.125rem;
+  font-size: clamp(1.125rem, 1.068125rem + 0.284vw, 1.25rem);
   line-height: 1.55;
   color: #525866;
-  max-width: 44ch;
+  max-width: 52ch;
 }
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (min-width: 1024px) {
   .hero__subtitle {
-    font-size: 1.25rem;
-    max-width: 52ch;
+    font-size: 1.125rem;
+    max-width: 44ch;
   }
 }
 .hero__actions {
@@ -900,7 +900,7 @@ p {
   width: 100%;
   margin-top: 8px;
 }
-@media (min-width: 768px) {
+@media (min-width: 576px) {
   .hero__actions {
     flex-direction: row;
     width: auto;

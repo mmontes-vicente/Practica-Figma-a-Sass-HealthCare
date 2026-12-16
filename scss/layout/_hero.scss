@@ -51,34 +51,36 @@
     letter-spacing: 0.02em;
   }
 
+  // Escala fluida de 320px a 1024px: 34px → 56px (390px ≈ 36px, 768px ≈ 48px)
   &__title {
-    max-width: 14ch;
+    font-size: clamp(#{rem(34px)}, #{rem(24px)} + 3.125vw, #{rem(56px)});
+    max-width: 18ch;
 
-    // Tablet: crece de 48px (768) a 56px (1023), igual que en escritorio
-    @include respond-between('tablet', 'desktop') {
-      font-size: clamp(#{rem(48px)}, #{rem(24px)} + 3.14vw, #{rem(56px)});
-      max-width: 18ch;
+    @include respond-to('desktop') {
+      max-width: 14ch;
     }
   }
 
+  // 18px → 20px entre 320px y 1024px
   &__subtitle {
-    font-size: rem(18px);
+    font-size: clamp(#{rem(18px)}, #{rem(17.09px)} + 0.284vw, #{rem(20px)});
     line-height: 1.55;
     color: $color-text-muted;
-    max-width: 44ch;
+    max-width: 52ch;
 
-    @include respond-between('tablet', 'desktop') {
-      font-size: rem(20px);
-      max-width: 52ch;
+    @include respond-to('desktop') {
+      font-size: rem(18px);
+      max-width: 44ch;
     }
   }
 
+  // Botones en fila desde 576px; apilados al 100% por debajo
   &__actions {
     @include flex-layout(column, flex-start, stretch, rem(12px));
     width: 100%;
     margin-top: $space-xs;
 
-    @include respond-to('tablet') {
+    @include respond-to('small') {
       flex-direction: row;
       width: auto;
     }
