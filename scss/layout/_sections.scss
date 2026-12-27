@@ -1,0 +1,196 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Secciones
+.section {
+  padding-block: $space-xl;
+
+  @include respond-to('desktop') {
+    padding-block: rem(112px);
+  }
+
+  &--alt {
+    background-color: $color-bg-alt;
+  }
+
+  &__header {
+    display: grid;
+    gap: $space-sm;
+    margin-bottom: $space-lg;
+
+    @include respond-to('desktop') {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: end;
+      gap: $space-xl;
+      margin-bottom: $space-xl;
+    }
+  }
+
+  &__heading {
+    @include flex-layout(column, flex-start, flex-start, $space-sm);
+  }
+
+  &__lead {
+    font-size: rem(18px);
+    line-height: 1.55;
+    color: $color-text-muted;
+    max-width: 46ch;
+  }
+}
+
+// Grid Bento de especialidades
+.bento {
+  display: grid;
+  gap: $space-sm;
+
+  @include respond-to('tablet') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('desktop') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  &__item--wide {
+    @include respond-to('tablet') {
+      grid-column: span 2;
+    }
+  }
+}
+
+// El centro
+.info {
+  &__inner {
+    display: grid;
+    gap: $space-lg;
+
+    @include respond-to('desktop') {
+      grid-template-columns: 7fr 5fr;
+      gap: $space-xl;
+      align-items: stretch;
+    }
+  }
+
+  &__media {
+    position: relative;
+
+    img {
+      width: 100%;
+      height: 100%;
+      min-height: rem(280px);
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 40% center;
+      border-radius: $radius-card;
+
+      @include respond-to('desktop') {
+        aspect-ratio: auto;
+      }
+    }
+  }
+
+  &__badge {
+    position: absolute;
+    top: $space-sm;
+    left: $space-sm;
+    padding: rem(6px) rem(12px);
+    background-color: $color-surface;
+    border-radius: $radius-pill;
+    font-size: rem(13px);
+    font-weight: $fw-medium;
+  }
+
+  &__content {
+    @include flex-layout(column, center, flex-start, $space-md);
+  }
+}
+
+// Pilares con cifras
+.pillars {
+  width: 100%;
+  margin-top: $space-xs;
+
+  &__item {
+    display: grid;
+    grid-template-columns: rem(80px) 1fr;
+    gap: $space-sm;
+
+    @include respond-to('tablet') {
+      grid-template-columns: rem(120px) 1fr;
+    }
+    padding-block: $space-md;
+    border-top: $border-hairline;
+
+    &:last-child {
+      border-bottom: $border-hairline;
+    }
+  }
+
+  &__value {
+    @include type('metric');
+    font-size: rem(32px);
+    color: $color-primary;
+
+    small {
+      font-size: rem(16px);
+      font-weight: $fw-bold;
+      color: $color-text-muted;
+      margin-left: 2px;
+    }
+  }
+
+  &__title {
+    margin-bottom: rem(4px);
+  }
+
+  &__text {
+    @include type('small');
+    font-size: rem(15px);
+    line-height: 1.55;
+    color: $color-text-muted;
+  }
+}
+
+// Sección de cita
+.booking {
+  &__inner {
+    display: grid;
+    gap: $space-lg;
+
+    @include respond-to('desktop') {
+      grid-template-columns: 1fr minmax(0, $form-max);
+      gap: $space-xl;
+      align-items: start;
+    }
+  }
+
+  &__intro {
+    @include flex-layout(column, flex-start, flex-start, $space-sm);
+  }
+
+  &__list {
+    @include flex-layout(column, flex-start, flex-start, rem(12px));
+    margin-top: $space-xs;
+
+    li {
+      @include flex-layout(row, flex-start, center, rem(12px));
+      font-weight: $fw-medium;
+
+      &::before {
+        content: '✓';
+        @include flex-layout(row, center, center);
+        flex-shrink: 0;
+        width: rem(24px);
+        height: rem(24px);
+        border-radius: 50%;
+        background-color: $color-primary;
+        color: $color-white;
+        font-size: rem(12px);
+      }
+    }
+  }
+
+  .form {
+    margin-inline: 0;
+  }
+}

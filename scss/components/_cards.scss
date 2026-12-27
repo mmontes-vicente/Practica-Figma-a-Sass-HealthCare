@@ -1,0 +1,172 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Tarjetas de especialidades
+.card {
+  @include flex-layout(column, flex-start, stretch, $space-sm);
+  position: relative;
+  padding: $space-md;
+  background-color: $color-surface;
+  border: $border-hairline;
+  border-radius: $radius-card;
+  overflow: hidden;
+  transition: border-color $transition, box-shadow $transition, transform $transition;
+
+  @include respond-to('desktop') {
+    min-height: rem(290px); // igual que en Figma
+  }
+
+  &:hover,
+  &:focus-within {
+    border-color: $color-line-strong;
+    box-shadow: $shadow-card;
+    transform: translateY(-3px);
+  }
+
+  &__top {
+    @include flex-layout(row, space-between, center, $space-sm);
+  }
+
+  &__number {
+    @include type('small');
+    font-weight: $fw-semibold;
+    color: $color-secondary;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__icon {
+    @include flex-layout(row, center, center);
+    width: rem(36px);
+    height: rem(36px);
+    border-radius: 50%;
+    background-color: $color-bg;
+    color: $color-primary;
+    transition: background-color $transition, color $transition, transform $transition;
+  }
+
+  &:hover &__icon {
+    background-color: $color-secondary;
+    color: $color-white;
+    transform: rotate(-45deg);
+  }
+
+  &__body {
+    @include flex-layout(column, flex-start, flex-start, $space-xs);
+    margin-top: auto;
+  }
+
+  &__title {
+    font-weight: $fw-bold;
+  }
+
+  &__text {
+    @include type('small');
+    font-size: rem(15px);
+    line-height: 1.55;
+    color: $color-text-muted;
+    max-width: 40ch;
+  }
+
+  // Enlace "Reservar"
+  &__link {
+    @include flex-layout(row, flex-start, center, $space-xs);
+    align-self: flex-start;
+    min-height: $touch-target;
+    font-weight: $fw-semibold;
+    color: $color-primary;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 calc(100% - 10px);
+    background-repeat: no-repeat;
+    transition: background-size $transition, color $transition;
+
+    // el enlace ocupa toda la tarjeta
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background-size: 100% 1px;
+    }
+  }
+
+  &__arrow {
+    display: inline-block;
+    transition: transform $transition;
+  }
+
+  &:hover &__arrow,
+  &__link:focus-visible &__arrow {
+    transform: translateX(6px);
+  }
+
+  // Tarjeta con foto (01)
+  &--feature {
+    @include respond-to('tablet') {
+      display: grid;
+      grid-template-columns: 1fr rem(260px);
+      gap: $space-md;
+      align-items: stretch;
+    }
+  }
+
+  &__content {
+    @include flex-layout(column, space-between, stretch, $space-sm);
+  }
+
+  &__media {
+    border-radius: rem(12px);
+    overflow: hidden;
+    height: rem(220px);
+
+    @include respond-to('tablet') {
+      position: relative;
+      height: auto;
+      min-height: rem(242px);
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+
+      // que la foto no estire la fila
+      @include respond-to('tablet') {
+        position: absolute;
+        inset: 0;
+      }
+    }
+  }
+
+  // Tarjeta con cifra (06)
+  &__metric {
+    @include flex-layout(column, flex-end, flex-start, rem(4px));
+    padding: $space-sm;
+    border-radius: rem(12px);
+    background-color: $color-primary;
+    color: $color-on-dark;
+
+    strong {
+      @include type('metric');
+    }
+
+    span {
+      @include type('small');
+      color: rgba($color-on-dark, 0.72);
+    }
+  }
+
+  &--stat {
+    @include respond-to('tablet') {
+      display: grid;
+      grid-template-columns: 1fr rem(240px);
+      gap: $space-md;
+      align-items: stretch;
+    }
+  }
+}

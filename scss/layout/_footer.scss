@@ -1,0 +1,117 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Pie de página
+.footer {
+  background-color: $color-primary;
+  color: $color-on-dark;
+  padding-top: $space-xl;
+  overflow: hidden;
+
+  :focus-visible {
+    @include focus-ring($color-accent-on-dark);
+  }
+
+  &__cta {
+    display: grid;
+    gap: $space-md;
+    padding-bottom: $space-xl;
+    border-bottom: 1px solid rgba($color-on-dark, 0.12);
+
+    @include respond-to('desktop') {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+
+    h2 {
+      color: $color-on-dark;
+      max-width: 18ch;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    gap: $space-lg;
+    padding-block: $space-xl;
+
+    @include respond-to('tablet') {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+  }
+
+  &__brand {
+    @include flex-layout(column, flex-start, flex-start, $space-sm);
+
+    .logo {
+      color: $color-on-dark;
+
+      img {
+        border-radius: $radius-control;
+        box-shadow: 0 0 0 1px rgba($color-on-dark, 0.24);
+      }
+    }
+  }
+
+  &__title {
+    @include type('eyebrow');
+    text-transform: uppercase;
+    color: $color-accent-on-dark;
+    margin-bottom: $space-sm;
+  }
+
+  &__text,
+  address {
+    font-size: rem(15px);
+    line-height: 1.7;
+    color: $color-on-dark-muted;
+    max-width: 34ch;
+  }
+
+  &__links {
+    @include flex-layout(column, flex-start, flex-start);
+  }
+
+  &__link {
+    @include flex-layout(row, flex-start, center);
+    min-height: $touch-target;
+    font-size: rem(15px);
+    color: $color-on-dark-muted;
+    transition: color $transition;
+
+    &:hover {
+      color: $color-on-dark;
+    }
+  }
+
+  &__credit {
+    color: $color-on-dark;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &__bottom {
+    @include flex-layout(column, flex-start, flex-start, $space-xs);
+    padding-block: $space-md;
+    border-top: 1px solid rgba($color-on-dark, 0.12);
+    font-size: rem(14px);
+    color: $color-on-dark-muted;
+
+    @include respond-to('tablet') {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+  }
+
+  // Logo grande de fondo
+  &__wordmark {
+    font-family: $font-heading;
+    font-weight: $fw-extrabold;
+    font-size: clamp(rem(64px), 15vw, rem(214px));
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    color: rgba($color-on-dark, 0.06);
+    white-space: nowrap;
+    user-select: none;
+    margin-bottom: -0.12em;
+  }
+}

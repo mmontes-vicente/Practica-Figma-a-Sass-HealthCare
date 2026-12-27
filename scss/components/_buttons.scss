@@ -1,0 +1,53 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Botones
+.btn {
+  @include flex-layout(row, center, center, rem(10px));
+  @include type('btn');
+  min-height: $input-height;
+  padding: rem(16px) rem(24px);
+  border-radius: $radius-control;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color $transition, border-color $transition, color $transition, transform $transition;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  // Variantes
+  &--primary {
+    @include button-variant($color-primary, $color-primary-hover, $color-white);
+  }
+
+  &--secondary {
+    @include button-variant($color-secondary, $color-secondary-hover, $color-white);
+  }
+
+  &--sm {
+    min-height: $touch-target;
+    padding: rem(12px) rem(18px);
+    font-size: rem(15px);
+  }
+
+  &--block {
+    width: 100%;
+  }
+
+  // Flecha que se mueve en hover
+  &__arrow {
+    display: inline-block;
+    transition: transform $transition;
+  }
+
+  &:hover &__arrow,
+  &:focus-visible &__arrow {
+    transform: translateX(4px);
+  }
+}
