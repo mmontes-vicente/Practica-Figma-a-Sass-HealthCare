@@ -1,0 +1,163 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// Reset y estilos base
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: $header-height + $space-lg;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @include type('body');
+  color: $color-text;
+  background-color: $color-bg;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv11', 'ss01';
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+// <address> sale en cursiva por defecto
+address {
+  font-style: normal;
+}
+
+// Los inputs no heredan la fuente
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  color: $color-text;
+  text-wrap: balance;
+}
+
+h1 {
+  @include type('h1');
+  font-size: rem($fs-h1-mobile);
+  @include respond-to('desktop') { font-size: rem(56px); }
+}
+
+h2 {
+  @include type('h2');
+  font-size: rem($fs-h2-mobile);
+  @include respond-to('desktop') { font-size: rem(40px); }
+}
+
+h3 {
+  @include type('h3');
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: rgba($color-secondary, 0.16);
+}
+
+// Foco con teclado
+:focus-visible {
+  @include focus-ring;
+  border-radius: 4px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// Contenedor
+.container {
+  width: 100%;
+  max-width: $container-max + 2 * $gutter-mobile;
+  margin-inline: auto;
+  padding-inline: $gutter-mobile;
+}
+
+// Texto pequeño encima de los títulos
+.eyebrow {
+  @include type('eyebrow');
+  @include flex-layout(row, flex-start, center, $space-xs);
+  text-transform: uppercase;
+  color: $color-text-muted;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: $color-secondary;
+  }
+}
+
+// Enlace para saltar al contenido
+.skip-link {
+  position: absolute;
+  top: $space-xs;
+  left: $space-xs;
+  z-index: 100;
+  padding: rem(12px) rem(16px);
+  background-color: $color-primary;
+  color: $color-on-dark;
+  font-weight: $fw-semibold;
+  border-radius: $radius-control;
+  transform: translateY(-200%);
+  transition: transform $transition;
+
+  &:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+// Oculto pero lo leen los lectores de pantalla
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+// Menos movimiento
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

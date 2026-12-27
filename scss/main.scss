@@ -1,0 +1,16 @@
+// Hoja principal: carga los parciales con @use
+
+// Base
+@use 'base/reset';
+@use 'base/animations';
+
+// Componentes
+@use 'components/buttons';
+@use 'components/cards';
+@use 'components/forms';
+
+// Layout
+@use 'layout/header';
+@use 'layout/hero';
+@use 'layout/sections';
+@use 'layout/footer';
